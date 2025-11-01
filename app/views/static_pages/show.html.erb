@@ -1,0 +1,22 @@
+<h1>Pexels Collection Viewer</h1>
+
+<%= form_with url: root_path, method: :get, local: true do |f| %>
+  <%= f.label :collection_id, "Enter Pexels Collection ID:" %>
+  <%= f.text_field :collection_id, value: params[:collection_id] %>
+  <%= f.submit "Show Photos" %>
+<% end %>
+
+<% if flash[:error] %>
+  <div class="error"><%= flash[:error] %></div>
+<% end %>
+
+<% if @photos.present? %>
+  <div class="photos">
+    <h2>Found <%= @photos.length %> photos</h2>
+    <% @photos.each do |photo| %>
+      <img src="<%= photo.src['medium'] %>" alt="Photo from Pexels">
+    <% end %>
+  </div>
+<% elsif params[:collection_id].present? %>
+  <p>No photos found for this collection ID.</p>
+<% end %>
